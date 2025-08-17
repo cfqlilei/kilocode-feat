@@ -514,6 +514,12 @@ export const webviewMessageHandler = async (
 				provider.exportTaskWithId(currentTaskId)
 			}
 			break
+		case "copyAllConversation":
+			const copyTaskId = provider.getCurrentCline()?.taskId
+			if (copyTaskId) {
+				provider.copyAllConversation(copyTaskId)
+			}
+			break
 		case "shareCurrentTask":
 			const shareTaskId = provider.getCurrentCline()?.taskId
 			const clineMessages = provider.getCurrentCline()?.clineMessages

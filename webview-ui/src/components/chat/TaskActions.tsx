@@ -27,6 +27,11 @@ export const TaskActions = ({ item, buttonsDisabled }: TaskActionsProps) => {
 				title={t("chat:task.export")}
 				onClick={() => vscode.postMessage({ type: "exportCurrentTask" })}
 			/>
+			<IconButton
+				iconClass="codicon-files"
+				title={t("chat:task.copyAll")}
+				onClick={() => vscode.postMessage({ type: "copyAllConversation" })}
+			/>
 			{item?.task && (
 				<IconButton
 					iconClass={showCopyFeedback ? "codicon-check" : "codicon-copy"}

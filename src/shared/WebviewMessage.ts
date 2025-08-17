@@ -60,6 +60,7 @@ export interface WebviewMessage {
 		| "didShowAnnouncement"
 		| "selectImages"
 		| "exportCurrentTask"
+		| "copyAllConversation"
 		| "shareCurrentTask"
 		| "showTaskWithId"
 		| "deleteTaskWithId"

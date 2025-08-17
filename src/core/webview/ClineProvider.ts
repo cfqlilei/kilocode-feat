@@ -1432,6 +1432,14 @@ export class ClineProvider
 		await downloadTask(historyItem.ts, apiConversationHistory)
 	}
 
+	async copyAllConversation(id: string) {
+		const { historyItem, apiConversationHistory } = await this.getTaskWithId(id)
+		const { formatConversationToText } = await import("../../integrations/misc/export-markdown")
+		const textContent = formatConversationToText(apiConversationHistory)
+		await vscode.env.clipboard.writeText(textContent)
+		vscode.window.showInformationMessage("会话内容已复制到剪贴板")
+	}
+
 	/* Condenses a task's message history to use fewer tokens. */
 	async condenseTaskContext(taskId: string) {
 		let task: Task | undefined

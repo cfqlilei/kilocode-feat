@@ -77,6 +77,52 @@ export function formatContentBlockToMarkdown(block: Anthropic.Messages.ContentBl
 	}
 }
 
+export function formatConversationToText(conversationHistory: Anthropic.MessageParam[]): string {
+	return conversationHistory
+		.map((message) => {
+			const role = message.role === "user" ? "User:" : "Assistant:"
+			const content = Array.isArray(message.content)
+				? message.content.map((block) => formatContentBlockToText(block)).join("\n")
+				: message.content
+			return `${role}\n\n${content}\n\n`
+		})
+		.join("---\n\n")
+}
+
+export function formatContentBlockToText(block: Anthropic.Messages.ContentBlockParam): string {
+	switch (block.type) {
+		case "text":
+			return block.text
+		case "image":
+			return "[Image]"
+		case "tool_use": {
+			let input: string
+			if (typeof block.input === "object" && block.input !== null) {
+				input = Object.entries(block.input)
+					.map(([key, value]) => `${key.charAt(0).toUpperCase() + key.slice(1)}: ${value}`)
+					.join("\n")
+			} else {
+				input = String(block.input)
+			}
+			return `[Tool Use: ${block.name}]\n${input}`
+		}
+		case "tool_result": {
+			const toolName = "Tool"
+			if (typeof block.content === "string") {
+				return `[${toolName}${block.is_error ? " (Error)" : ""}]\n${block.content}`
+			} else if (Array.isArray(block.content)) {
+				return `[${toolName}${block.is_error ? " (Error)" : ""}]\n${block.content
+					.map((contentBlock) => formatContentBlockToText(contentBlock))
+					.join("\n")}`
+			} else {
+				return `[${toolName}${block.is_error ? " (Error)" : ""}]`
+			}
+		}
+		default:
+			return "[Unexpected content type]"
+	}
+}
+
 export function findToolName(toolCallId: string, messages: Anthropic.MessageParam[]): string {
 	for (const message of messages) {
 		if (Array.isArray(message.content)) {
