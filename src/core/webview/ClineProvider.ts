@@ -1433,9 +1433,21 @@ export class ClineProvider
 	}
 
 	async copyAllConversation(id: string) {
-		const { historyItem, apiConversationHistory } = await this.getTaskWithId(id)
-		const { formatConversationToText } = await import("../../integrations/misc/export-markdown")
-		const textContent = formatConversationToText(apiConversationHistory)
+		const { historyItem } = await this.getTaskWithId(id)
+		const { readTaskMessages } = await import("../../core/task-persistence/taskMessages")
+		const globalStoragePath = this.contextProxy.globalStorageUri.fsPath
+		const clineMessages = await readTaskMessages({ taskId: id, globalStoragePath })
+
+		// 格式化消息为易读的文本格式
+		const textContent = clineMessages
+			.filter((msg) => msg.text && msg.text.trim()) // 只包含有文本内容的消息
+			.map((msg) => {
+				const role = msg.type === "ask" ? "用户" : "助理"
+				const timestamp = new Date(msg.ts).toLocaleString("zh-CN")
+				return `[${timestamp}] ${role}:\n${msg.text}\n`
+			})
+			.join("\n")
+
 		await vscode.env.clipboard.writeText(textContent)
 		vscode.window.showInformationMessage("会话内容已复制到剪贴板")
 	}
