@@ -608,7 +608,7 @@ describe("ChatTextArea", () => {
 				expect(setInputValue).toHaveBeenCalledWith("New input")
 			})
 
-			it("should reset history navigation when sending message", () => {
+			it("should reset history navigation when sending message with Shift+Enter", () => {
 				const onSend = vi.fn()
 				const setInputValue = vi.fn()
 				const { container } = render(
@@ -626,10 +626,25 @@ describe("ChatTextArea", () => {
 				fireEvent.keyDown(textarea, { key: "ArrowUp" })
 				setInputValue.mockClear()
 
-				// Send message
-				fireEvent.keyDown(textarea, { key: "Enter" })
+				// Send message with Shift+Enter
+				fireEvent.keyDown(textarea, { key: "Enter", shiftKey: true })
 
 				expect(onSend).toHaveBeenCalled()
+			})
+
+			it("should not send message with plain Enter key", () => {
+				const onSend = vi.fn()
+				const { container } = render(
+					<ChatTextArea {...defaultProps} onSend={onSend} inputValue="Test message" />,
+				)
+
+				const textarea = container.querySelector("textarea")!
+
+				// Press Enter without Shift
+				fireEvent.keyDown(textarea, { key: "Enter" })
+
+				// Should not send message
+				expect(onSend).not.toHaveBeenCalled()
 			})
 
 			it("should navigate history when cursor is at first line", () => {
