@@ -24,7 +24,7 @@ npm run build && NODE_ENV=development VSCODE_DEBUG_MODE=true code --extensionDev
 
 8. 生成总结文档
 
-    - 需要自动生成总结文档，存放到.docs/yyyymm 目录下，总结文档需要包括以下内容
+    - 需要自动生成总结文档，存放到.docs/yyyymm 目录下，日期的时间用本地服务器时间，总结文档需要包括以下内容
     - 需要包含本次修改的内容，进行总括说明，分功能点列示
     - 需要包含本次修改的代码差异
         - 按文件名分章节、修改内容做子章节

@@ -626,13 +626,13 @@ describe("ChatTextArea", () => {
 				fireEvent.keyDown(textarea, { key: "ArrowUp" })
 				setInputValue.mockClear()
 
-				// Send message with Shift+Enter
-				fireEvent.keyDown(textarea, { key: "Enter", shiftKey: true })
+				// Send message with Enter
+				fireEvent.keyDown(textarea, { key: "Enter" })
 
 				expect(onSend).toHaveBeenCalled()
 			})
 
-			it("should not send message with plain Enter key", () => {
+			it("should not send message with Shift+Enter key", () => {
 				const onSend = vi.fn()
 				const { container } = render(
 					<ChatTextArea {...defaultProps} onSend={onSend} inputValue="Test message" />,
@@ -640,10 +640,10 @@ describe("ChatTextArea", () => {
 
 				const textarea = container.querySelector("textarea")!
 
-				// Press Enter without Shift
-				fireEvent.keyDown(textarea, { key: "Enter" })
+				// Press Shift+Enter
+				fireEvent.keyDown(textarea, { key: "Enter", shiftKey: true })
 
-				// Should not send message
+				// Should not send message (should create new line instead)
 				expect(onSend).not.toHaveBeenCalled()
 			})
 
