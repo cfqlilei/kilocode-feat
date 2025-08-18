@@ -1438,9 +1438,73 @@ export class ClineProvider
 		const globalStoragePath = this.contextProxy.globalStorageUri.fsPath
 		const clineMessages = await readTaskMessages({ taskId: id, globalStoragePath })
 
+		// 定义需要过滤掉的消息类型
+		const shouldFilterMessage = (msg: any) => {
+			// 过滤掉没有文本内容的消息
+			if (!msg.text || !msg.text.trim()) {
+				return true
+			}
+
+			// 过滤掉工具调用相关的消息
+			if (msg.ask === "tool" || msg.ask === "use_mcp_server" || msg.ask === "browser_action_launch") {
+				return true
+			}
+
+			// 过滤掉技术性的say消息
+			if (
+				msg.say &&
+				[
+					"api_req_started",
+					"api_req_finished",
+					"api_req_retried",
+					"api_req_retry_delayed",
+					"api_req_deleted",
+					"reasoning",
+					"command_output",
+					"checkpoint_saved",
+					"browser_action",
+					"browser_action_result",
+					"mcp_server_request_started",
+					"mcp_server_response",
+					"condense_context",
+					"condense_context_error",
+					"codebase_search_result",
+					"shell_integration_warning",
+					"rooignore_error",
+					"diff_error",
+				].includes(msg.say)
+			) {
+				return true
+			}
+
+			// 过滤掉JSON格式的工具调用内容
+			try {
+				const parsed = JSON.parse(msg.text)
+				if (parsed.tool || parsed.command || parsed.request) {
+					return true
+				}
+			} catch {
+				// 不是JSON格式，继续处理
+			}
+
+			// 过滤掉明显的错误和重试信息
+			if (
+				msg.say === "error" &&
+				(msg.text.includes("Rate limiting") ||
+					msg.text.includes("API request failed") ||
+					msg.text.includes("Retrying") ||
+					msg.text.includes("toolcall_status") ||
+					msg.text.includes("toolcall_result"))
+			) {
+				return true
+			}
+
+			return false
+		}
+
 		// 格式化消息为易读的文本格式
 		const textContent = clineMessages
-			.filter((msg) => msg.text && msg.text.trim()) // 只包含有文本内容的消息
+			.filter((msg) => !shouldFilterMessage(msg))
 			.map((msg) => {
 				const role = msg.type === "ask" ? "用户" : "助理"
 				const timestamp = new Date(msg.ts).toLocaleString("zh-CN")
@@ -1449,7 +1513,7 @@ export class ClineProvider
 			.join("\n")
 
 		await vscode.env.clipboard.writeText(textContent)
-		vscode.window.showInformationMessage("会话内容已复制到剪贴板")
+		vscode.window.showInformationMessage("会话内容已复制到剪贴板（已过滤技术信息）")
 	}
 
 	/* Condenses a task's message history to use fewer tokens. */
