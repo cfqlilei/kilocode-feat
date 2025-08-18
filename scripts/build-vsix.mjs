@@ -34,7 +34,7 @@ const featureDescription = process.argv[2] || process.env.FEATURE_DESCRIPTION ||
 
 // 构建 vsix 文件名: kilo-code-版本号-编译号-功能说明.vsix
 const vsixFileName = `${packageName}-${packageVersion}-${buildNumber}-${featureDescription}.vsix`;
-const outputDir = join(projectRoot, 'out'); // 假设 vsix 文件输出到 out 目录
+const outputDir = join(projectRoot, 'bin'); // 假设 vsix 文件输出到 out 目录
 
 if (!existsSync(outputDir)) {
     mkdirSync(outputDir, { recursive: true });
