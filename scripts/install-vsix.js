@@ -27,9 +27,27 @@ async function main() {
 		const packageJson = JSON.parse(fs.readFileSync("./src/package.json", "utf-8"))
 		const name = packageJson.name
 		const version = packageJson.version
-		const vsixFileName = `./bin/${name}-${version}.vsix`
 		const publisher = packageJson.publisher
 		const extensionId = `${publisher}.${name}`
+
+		// 读取 buildInfo.ts 获取构建信息
+		const buildInfoPath = "./webview-ui/src/utils/buildInfo.ts"
+		const buildInfoContent = fs.readFileSync(buildInfoPath, "utf-8")
+		const buildNumberMatch = buildInfoContent.match(/export const buildNumber = "(\d+)"/)
+		let buildNumber = "000"
+		if (buildNumberMatch && buildNumberMatch[1]) {
+			buildNumber = buildNumberMatch[1]
+		}
+
+		// 获取功能说明
+		const featureDescriptionMatch = buildInfoContent.match(/export const featureDescription = "([^"]+)"/)
+		let featureDescription = "release"
+		if (featureDescriptionMatch && featureDescriptionMatch[1]) {
+			featureDescription = featureDescriptionMatch[1]
+		}
+
+		// 构建 vsix 文件名: name-version-buildNumber-featureDescription.vsix
+		const vsixFileName = `./bin/${name}-${version}-${buildNumber}-${featureDescription}.vsix`
 
 		console.log("\n🚀 Roo Code VSIX Installer")
 		console.log("========================")
