@@ -23,6 +23,20 @@ export interface GitRepository {
 	rootUri?: vscode.Uri
 }
 
+export interface CodeChangeAnalysis {
+	fileTypes: Set<string>
+	changePatterns: string[]
+	functionsChanged: string[]
+	classesChanged: string[]
+	importsChanged: string[]
+	configChanges: string[]
+	testChanges: string[]
+	documentationChanges: string[]
+	primaryChangeType: string
+	suggestedScope: string
+	changeSummary: string
+}
+
 /**
  * Utility class for Git operations using direct shell commands
  */
@@ -204,6 +218,170 @@ export class GitExtensionService {
 	}
 
 	/**
+	 * Analyzes code changes to extract semantic information
+	 */
+	private analyzeCodeChanges(diff: string, changes: GitChange[]): CodeChangeAnalysis {
+		const analysis: CodeChangeAnalysis = {
+			fileTypes: new Set<string>(),
+			changePatterns: [],
+			functionsChanged: [],
+			classesChanged: [],
+			importsChanged: [],
+			configChanges: [],
+			testChanges: [],
+			documentationChanges: [],
+			primaryChangeType: "chore",
+			suggestedScope: "",
+			changeSummary: "",
+		}
+
+		// Analyze file types and paths
+		changes.forEach((change) => {
+			const ext = path.extname(change.filePath).toLowerCase()
+			const fileName = path.basename(change.filePath).toLowerCase()
+			const dirPath = path.dirname(change.filePath).toLowerCase()
+
+			analysis.fileTypes.add(ext)
+
+			// Identify file categories
+			if (fileName.includes("test") || fileName.includes("spec") || dirPath.includes("test")) {
+				analysis.testChanges.push(`${change.status}: ${change.filePath}`)
+			} else if (ext === ".md" || fileName === "readme" || dirPath.includes("doc")) {
+				analysis.documentationChanges.push(`${change.status}: ${change.filePath}`)
+			} else if (
+				fileName.includes("config") ||
+				ext === ".json" ||
+				ext === ".yml" ||
+				ext === ".yaml" ||
+				fileName.includes("package")
+			) {
+				analysis.configChanges.push(`${change.status}: ${change.filePath}`)
+			}
+
+			// Extract scope from path
+			if (!analysis.suggestedScope) {
+				const pathParts = change.filePath.split("/")
+				if (pathParts.length > 1) {
+					// Use the first meaningful directory as scope
+					for (const part of pathParts) {
+						if (part !== "src" && part !== "lib" && part !== "dist" && part !== ".") {
+							analysis.suggestedScope = part
+							break
+						}
+					}
+				}
+			}
+		})
+
+		// Analyze diff content for code patterns
+		const diffLines = diff.split("\n")
+		let addedLines = 0
+		let deletedLines = 0
+		let hasNewFunctions = false
+		let hasNewClasses = false
+		let hasImportChanges = false
+		let hasBugFixPatterns = false
+
+		for (const line of diffLines) {
+			if (line.startsWith("+")) {
+				addedLines++
+				const content = line.substring(1).trim()
+
+				// Detect function additions
+				if (
+					content.match(/^(function|const\s+\w+\s*=|async\s+function|export\s+function|\w+\s*\([^)]*\)\s*{)/)
+				) {
+					hasNewFunctions = true
+					const funcMatch = content.match(
+						/(function\s+(\w+)|const\s+(\w+)|async\s+function\s+(\w+)|export\s+function\s+(\w+)|(\w+)\s*\()/,
+					)
+					if (funcMatch) {
+						const funcName = funcMatch[2] || funcMatch[3] || funcMatch[4] || funcMatch[5] || funcMatch[6]
+						if (funcName) {
+							analysis.functionsChanged.push(`Added: ${funcName}`)
+						}
+					}
+				}
+
+				// Detect class additions
+				if (content.match(/^(class\s+\w+|export\s+class\s+\w+)/)) {
+					hasNewClasses = true
+					const classMatch = content.match(/class\s+(\w+)/)
+					if (classMatch) {
+						analysis.classesChanged.push(`Added: ${classMatch[1]}`)
+					}
+				}
+
+				// Detect import changes
+				if (content.match(/^(import|export|require)/)) {
+					hasImportChanges = true
+					analysis.importsChanged.push(`Added: ${content}`)
+				}
+
+				// Detect bug fix patterns
+				if (content.match(/(fix|bug|error|issue|problem|null|undefined|catch|try)/i)) {
+					hasBugFixPatterns = true
+				}
+			} else if (line.startsWith("-")) {
+				deletedLines++
+				const content = line.substring(1).trim()
+
+				// Detect function deletions
+				if (content.match(/^(function|const\s+\w+\s*=|async\s+function|export\s+function)/)) {
+					const funcMatch = content.match(
+						/(function\s+(\w+)|const\s+(\w+)|async\s+function\s+(\w+)|export\s+function\s+(\w+))/,
+					)
+					if (funcMatch) {
+						const funcName = funcMatch[2] || funcMatch[3] || funcMatch[4] || funcMatch[5]
+						if (funcName) {
+							analysis.functionsChanged.push(`Removed: ${funcName}`)
+						}
+					}
+				}
+
+				// Detect import removals
+				if (content.match(/^(import|export|require)/)) {
+					hasImportChanges = true
+					analysis.importsChanged.push(`Removed: ${content}`)
+				}
+			}
+		}
+
+		// Determine primary change type based on analysis
+		if (analysis.testChanges.length > 0 && analysis.testChanges.length === changes.length) {
+			analysis.primaryChangeType = "test"
+		} else if (
+			analysis.documentationChanges.length > 0 &&
+			analysis.documentationChanges.length === changes.length
+		) {
+			analysis.primaryChangeType = "docs"
+		} else if (analysis.configChanges.length > 0) {
+			analysis.primaryChangeType = "build"
+		} else if (hasBugFixPatterns && !hasNewFunctions && !hasNewClasses) {
+			analysis.primaryChangeType = "fix"
+		} else if (hasNewFunctions || hasNewClasses) {
+			analysis.primaryChangeType = "feat"
+		} else if (addedLines === 0 && deletedLines > 0) {
+			analysis.primaryChangeType = "refactor"
+		} else if (hasImportChanges && !hasNewFunctions && !hasNewClasses) {
+			analysis.primaryChangeType = "refactor"
+		}
+
+		// Generate change summary
+		const totalChanges = addedLines + deletedLines
+		analysis.changeSummary = `${addedLines} additions, ${deletedLines} deletions across ${changes.length} files`
+
+		// Add change patterns
+		if (hasNewFunctions) analysis.changePatterns.push("New functions added")
+		if (hasNewClasses) analysis.changePatterns.push("New classes added")
+		if (hasImportChanges) analysis.changePatterns.push("Import/export changes")
+		if (hasBugFixPatterns) analysis.changePatterns.push("Bug fix patterns detected")
+		if (totalChanges > 100) analysis.changePatterns.push("Large changeset")
+
+		return analysis
+	}
+
+	/**
 	 * Gets all context needed for commit message generation
 	 */
 	public async getCommitContext(changes: GitChange[], options: GitProgressOptions): Promise<string> {
@@ -212,12 +390,56 @@ export class GitExtensionService {
 			// Start building the context with the required sections
 			let context = "## Git Context for Commit Message Generation\n\n"
 
-			// Add full diff - essential for understanding what changed
+			// Get diff for analysis
+			let diff = ""
 			try {
-				const diff = await this.getDiffForChanges(options)
+				diff = await this.getDiffForChanges(options)
+			} catch (error) {
+				console.warn("Could not get diff for analysis:", error)
+			}
+
+			// Perform code change analysis
+			const codeAnalysis = this.analyzeCodeChanges(diff, changes)
+
+			// Add code change analysis section
+			context += "### Code Change Analysis\n\n"
+			context += `**Primary Change Type:** ${codeAnalysis.primaryChangeType}\n`
+			context += `**Suggested Scope:** ${codeAnalysis.suggestedScope || "general"}\n`
+			context += `**Change Summary:** ${codeAnalysis.changeSummary}\n\n`
+
+			if (codeAnalysis.changePatterns.length > 0) {
+				context += "**Change Patterns:**\n"
+				codeAnalysis.changePatterns.forEach((pattern) => {
+					context += `- ${pattern}\n`
+				})
+				context += "\n"
+			}
+
+			if (codeAnalysis.functionsChanged.length > 0) {
+				context += "**Functions Changed:**\n"
+				codeAnalysis.functionsChanged.forEach((func) => {
+					context += `- ${func}\n`
+				})
+				context += "\n"
+			}
+
+			if (codeAnalysis.classesChanged.length > 0) {
+				context += "**Classes Changed:**\n"
+				codeAnalysis.classesChanged.forEach((cls) => {
+					context += `- ${cls}\n`
+				})
+				context += "\n"
+			}
+
+			if (codeAnalysis.fileTypes.size > 0) {
+				context += "**File Types:** " + Array.from(codeAnalysis.fileTypes).join(", ") + "\n\n"
+			}
+
+			// Add full diff - essential for understanding what changed
+			if (diff) {
 				const changeType = staged ? "Staged" : "Unstaged"
 				context += `### Full Diff of ${changeType} Changes\n\`\`\`diff\n` + diff + "\n```\n\n"
-			} catch (error) {
+			} else {
 				const changeType = staged ? "Staged" : "Unstaged"
 				context += `### Full Diff of ${changeType} Changes\n\`\`\`diff\n(No diff available)\n\`\`\`\n\n`
 			}

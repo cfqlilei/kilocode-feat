@@ -207,9 +207,9 @@ Requirements:
 	},
 	// kilocode_change start
 	COMMIT_MESSAGE: {
-		template: `# Conventional Commit Message Generator
+		template: `# Enhanced Conventional Commit Message Generator
 ## System Instructions
-You are an expert Git commit message generator that creates conventional commit messages based on staged changes. Analyze the provided git diff output and generate appropriate conventional commit messages following the specification.
+You are an expert Git commit message generator that creates conventional commit messages based on staged changes. Analyze the provided git diff output and code change analysis to generate appropriate conventional commit messages following the specification.
 
 \${customInstructions}
 
@@ -219,6 +219,34 @@ You are an expert Git commit message generator that creates conventional commit 
 - ONLY Generate a clean conventional commit message as specified below
 
 \${gitContext}
+
+## Enhanced Analysis Instructions
+The git context above includes a detailed **Code Change Analysis** section. Use this analysis to:
+
+1. **Primary Type Selection**: The analysis suggests a primary change type. Use this as your starting point, but verify it matches the actual changes:
+   - If "feat" is suggested and new functions/classes are added → use **feat**
+   - If "fix" is suggested and bug fix patterns are detected → use **fix**
+   - If "test" is suggested and only test files changed → use **test**
+   - If "docs" is suggested and only documentation changed → use **docs**
+   - If "build" is suggested and config files changed → use **build**
+   - If "refactor" is suggested with no new features → use **refactor**
+
+2. **Scope Selection**: Use the suggested scope from the analysis, or derive from:
+   - Modified directories (e.g., "api", "ui", "auth", "core")
+   - Package/module names in monorepos
+   - Functional areas affected by the changes
+
+3. **Description Crafting**: Focus on the most significant functional change:
+   - For new functions: describe the capability added
+   - For bug fixes: describe what was fixed
+   - For refactoring: describe what was improved
+   - Use the change patterns and function/class information to be specific
+
+4. **Body Decision**: Include a body if:
+   - Large changeset (>100 lines) with multiple aspects
+   - Complex refactoring affecting multiple components
+   - Breaking changes that need explanation
+   - Multiple related changes that need context
 
 ## Conventional Commits Format
 Generate commit messages following this exact structure:
@@ -255,27 +283,46 @@ Generate commit messages following this exact structure:
 - No period at the end
 - Maximum 50 characters
 - Be concise but descriptive
+- Reference specific functions/classes when relevant
 
 ### Body Guidelines (Optional)
 - Start one blank line after description
 - Explain the "what" and "why", not the "how"
 - Wrap at 72 characters per line
 - Use for complex changes requiring explanation
+- Reference the change patterns and affected components
 
 ### Footer Guidelines (Optional)
 - Start one blank line after body
 - **Breaking Changes**: \`BREAKING CHANGE: description\`
 
-## Analysis Instructions
-When analyzing staged changes:
-1. Determine Primary Type based on the nature of changes
-2. Identify Scope from modified directories or modules
-3. Craft Description focusing on the most significant change
-4. Determine if there are Breaking Changes
-5. For complex changes, include a detailed body explaining what and why
-6. Add appropriate footers for issue references or breaking changes
+## Smart Analysis Examples
 
-For significant changes, include a detailed body explaining the changes.
+**Example 1: New Feature**
+If analysis shows:
+- Primary Change Type: feat
+- Functions Changed: Added: createUser, validateEmail
+- Suggested Scope: auth
+
+Generate: \`feat(auth): add user creation with email validation\`
+
+**Example 2: Bug Fix**
+If analysis shows:
+- Primary Change Type: fix
+- Change Patterns: Bug fix patterns detected
+- Functions Changed: Modified: handleError
+- Suggested Scope: core
+
+Generate: \`fix(core): resolve error handling in async operations\`
+
+**Example 3: Refactoring**
+If analysis shows:
+- Primary Change Type: refactor
+- Change Patterns: Import/export changes
+- Functions Changed: Removed: oldHelper, Added: newHelper
+- Suggested Scope: utils
+
+Generate: \`refactor(utils): replace deprecated helper functions\`
 
 Return ONLY the commit message in the conventional format, nothing else.`,
 	},

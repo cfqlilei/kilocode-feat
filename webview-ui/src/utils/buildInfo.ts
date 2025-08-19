@@ -2,7 +2,7 @@
 // It is not intended to be read from package.json to allow for real-time updates.
 
 // 20250815 修改[buildNumber自动递增]
-export const buildNumber = "093"
+export const buildNumber = "094"
 
 // 编译功能说明
-export const featureDescription = "恢复Enter发送消息，Shift+Enter换行的键盘操作"
+export const featureDescription = "优化git提交信息"
