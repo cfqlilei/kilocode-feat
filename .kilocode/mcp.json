@@ -4,7 +4,11 @@
 			"url": "https://gitmcp.io/Kilo-Org/kilocode",
 			"disabled": false,
 			"autoApprove": [],
-			"alwaysAllow": ["search_kilocode_documentation"]
+			"alwaysAllow": ["search_kilocode_documentation", "fetch_kilocode_documentation", "search_kilocode_code"]
+		},
+		"cline Docs": {
+			"url": "https://gitmcp.io/cline/cline",
+			"alwaysAllow": ["fetch_cline_documentation"]
 		}
 	}
 }

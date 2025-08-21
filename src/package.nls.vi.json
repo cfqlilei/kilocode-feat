@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Áp Dụng Tất Cả Gợi Ý Chỉnh Sửa",
 	"ghost.commands.promptCodeSuggestion": "Tác Vụ Nhanh",
 	"ghost.commands.goToNextSuggestion": "Đi Đến Gợi Ý Tiếp Theo",
-	"ghost.commands.goToPreviousSuggestion": "Đi Đến Gợi Ý Trước Đó"
+	"ghost.commands.goToPreviousSuggestion": "Đi Đến Gợi Ý Trước Đó",
+	"command.copyFileName.title": "Sao chép tên tệp",
+	"command.copyName.title": "Sao chép tên"
 }

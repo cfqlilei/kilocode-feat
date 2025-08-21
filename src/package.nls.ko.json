@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "모든 편집 제안 적용",
 	"ghost.commands.promptCodeSuggestion": "빠른 작업",
 	"ghost.commands.goToNextSuggestion": "다음 제안으로 이동",
-	"ghost.commands.goToPreviousSuggestion": "이전 제안으로 이동"
+	"ghost.commands.goToPreviousSuggestion": "이전 제안으로 이동",
+	"command.copyFileName.title": "파일명 복사",
+	"command.copyName.title": "이름 복사"
 }

@@ -48,5 +48,7 @@
 	"ghost.commands.applyAllSuggestions": "套用所有編輯建議",
 	"ghost.commands.promptCodeSuggestion": "快速任務",
 	"ghost.commands.goToNextSuggestion": "前往下一個建議",
-	"ghost.commands.goToPreviousSuggestion": "前往上一個建議"
+	"ghost.commands.goToPreviousSuggestion": "前往上一個建議",
+	"command.copyFileName.title": "複製檔案名稱",
+	"command.copyName.title": "複製名稱"
 }

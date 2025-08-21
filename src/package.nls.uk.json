@@ -47,5 +47,7 @@
 	"ghost.commands.applyAllSuggestions": "Застосувати Всі Пропозиції Редагування",
 	"ghost.commands.promptCodeSuggestion": "Швидке Завдання",
 	"ghost.commands.goToNextSuggestion": "Перейти до Наступної Пропозиції",
-	"ghost.commands.goToPreviousSuggestion": "Перейти до Попередньої Пропозиції"
+	"ghost.commands.goToPreviousSuggestion": "Перейти до Попередньої Пропозиції",
+	"command.copyFileName.title": "Копіювати ім'я файлу",
+	"command.copyName.title": "Копіювати ім'я"
 }

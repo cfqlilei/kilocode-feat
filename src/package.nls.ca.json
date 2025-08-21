@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Aplicar Totes les Edicions Suggerides",
 	"ghost.commands.promptCodeSuggestion": "Tasca Ràpida",
 	"ghost.commands.goToNextSuggestion": "Anar al Suggeriment Següent",
-	"ghost.commands.goToPreviousSuggestion": "Anar al Suggeriment Anterior"
+	"ghost.commands.goToPreviousSuggestion": "Anar al Suggeriment Anterior",
+	"command.copyFileName.title": "Copiar nom del fitxer",
+	"command.copyName.title": "Copiar nom"
 }

@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Aplicar Todas las Ediciones Sugeridas",
 	"ghost.commands.promptCodeSuggestion": "Tarea Rápida",
 	"ghost.commands.goToNextSuggestion": "Ir a la Siguiente Sugerencia",
-	"ghost.commands.goToPreviousSuggestion": "Ir a la Sugerencia Anterior"
+	"ghost.commands.goToPreviousSuggestion": "Ir a la sugerencia anterior",
+	"command.copyFileName.title": "Copiar nombre del archivo",
+	"command.copyName.title": "Copiar nombre"
 }

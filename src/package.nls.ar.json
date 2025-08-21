@@ -47,5 +47,7 @@
 	"ghost.commands.applyAllSuggestions": "تطبيق جميع التعديلات المقترحة",
 	"ghost.commands.promptCodeSuggestion": "مهمة سريعة",
 	"ghost.commands.goToNextSuggestion": "انتقل إلى الاقتراح التالي",
-	"ghost.commands.goToPreviousSuggestion": "انتقل إلى الاقتراح السابق"
+	"ghost.commands.goToPreviousSuggestion": "الانتقال إلى الاقتراح السابق",
+	"command.copyFileName.title": "نسخ اسم الملف",
+	"command.copyName.title": "نسخ الاسم"
 }

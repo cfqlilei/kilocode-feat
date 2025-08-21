@@ -247,6 +247,49 @@ const getCommandsMap = ({ context, outputChannel }: RegisterCommandOptions): Rec
 		}
 	},
 	generateTerminalCommand: async () => await generateTerminalCommand({ outputChannel, context }), // kilocode_change
+	copyFileName: async (uri?: vscode.Uri) => {
+		let fileName: string | undefined
+
+		if (uri) {
+			// 从资源管理器或编辑器标题上下文菜单调用
+			fileName = uri.path.split("/").pop()
+		} else {
+			// 从活动编辑器获取文件名
+			const activeEditor = vscode.window.activeTextEditor
+			if (activeEditor) {
+				fileName = activeEditor.document.uri.path.split("/").pop()
+			}
+		}
+
+		if (fileName) {
+			await vscode.env.clipboard.writeText(fileName)
+			vscode.window.showInformationMessage(`已复制文件名: ${fileName}`)
+		} else {
+			vscode.window.showWarningMessage("无法获取文件名")
+		}
+	}, // kilocode_change
+	copyName: async (uri?: vscode.Uri) => {
+		let name: string | undefined
+
+		if (uri) {
+			// 从资源管理器上下文菜单调用
+			const stats = await vscode.workspace.fs.stat(uri)
+			const pathParts = uri.path.split("/")
+			name = pathParts[pathParts.length - 1]
+
+			if (stats.type === vscode.FileType.Directory) {
+				// 文件夹
+				await vscode.env.clipboard.writeText(name)
+				vscode.window.showInformationMessage(`已复制文件夹名: ${name}`)
+			} else {
+				// 文件
+				await vscode.env.clipboard.writeText(name)
+				vscode.window.showInformationMessage(`已复制文件名: ${name}`)
+			}
+		} else {
+			vscode.window.showWarningMessage("无法获取名称")
+		}
+	}, // kilocode_change
 	exportSettings: async () => {
 		const visibleProvider = getVisibleProviderOrLog(outputChannel)
 		if (!visibleProvider) return

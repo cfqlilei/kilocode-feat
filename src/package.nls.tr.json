@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Tüm Düzenleme Önerilerini Uygula",
 	"ghost.commands.promptCodeSuggestion": "Hızlı Görev",
 	"ghost.commands.goToNextSuggestion": "Sonraki Öneriye Git",
-	"ghost.commands.goToPreviousSuggestion": "Önceki Öneriye Git"
+	"ghost.commands.goToPreviousSuggestion": "Önceki Öneriye Git",
+	"command.copyFileName.title": "Dosya Adını Kopyala",
+	"command.copyName.title": "Adı Kopyala"
 }

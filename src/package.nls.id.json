@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Terapkan Semua Saran Pengeditan",
 	"ghost.commands.promptCodeSuggestion": "Tugas Cepat",
 	"ghost.commands.goToNextSuggestion": "Pergi ke Saran Berikutnya",
-	"ghost.commands.goToPreviousSuggestion": "Pergi ke Saran Sebelumnya"
+	"ghost.commands.goToPreviousSuggestion": "Pergi ke Saran Sebelumnya",
+	"command.copyFileName.title": "Salin nama file",
+	"command.copyName.title": "Salin nama"
 }

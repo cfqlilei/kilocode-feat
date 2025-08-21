@@ -47,5 +47,7 @@
 	"ghost.commands.applyAllSuggestions": "ใช้ข้อเสนอแนะการแก้ไขทั้งหมด",
 	"ghost.commands.promptCodeSuggestion": "งานด่วน",
 	"ghost.commands.goToNextSuggestion": "ไปยังข้อเสนอแนะถัดไป",
-	"ghost.commands.goToPreviousSuggestion": "ไปยังข้อเสนอแนะก่อนหน้า"
+	"ghost.commands.goToPreviousSuggestion": "ไปยังข้อเสนอแนะก่อนหน้า",
+	"command.copyFileName.title": "คัดลอกชื่อไฟล์",
+	"command.copyName.title": "คัดลอกชื่อ"
 }

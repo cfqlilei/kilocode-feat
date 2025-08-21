@@ -74,6 +74,8 @@ export const commandIds = [
 	"importSettings", // kilocode_change
 	"exportSettings", // kilocode_change
 	"generateTerminalCommand", // kilocode_change
+	"copyFileName", // kilocode_change
+	"copyName", // kilocode_change
 	"focusPanel",
 ] as const
 

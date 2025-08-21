@@ -309,6 +309,16 @@
 				"command": "kilo-code.ghost.goToPreviousSuggestion",
 				"title": "%ghost.commands.goToPreviousSuggestion%",
 				"category": "%configuration.title%"
+			},
+			{
+				"command": "kilo-code.copyFileName",
+				"title": "%command.copyFileName.title%",
+				"category": "%configuration.title%"
+			},
+			{
+				"command": "kilo-code.copyName",
+				"title": "%command.copyName.title%",
+				"category": "%configuration.title%"
 			}
 		],
 		"keybindings": [
@@ -394,12 +404,20 @@
 				{
 					"command": "kilo-code.addFilePathToKiloCode",
 					"group": "1_kilocode@1"
+				},
+				{
+					"command": "kilo-code.copyFileName",
+					"group": "1_kilocode@2"
 				}
 			],
 			"explorer/context": [
 				{
 					"command": "kilo-code.addFilePathToKiloCode",
 					"group": "1_kilocode@1"
+				},
+				{
+					"command": "kilo-code.copyName",
+					"group": "1_kilocode@2"
 				}
 			],
 			"debug/console/context": [

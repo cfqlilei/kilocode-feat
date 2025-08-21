@@ -47,5 +47,7 @@
 	"ghost.commands.applyAllSuggestions": "Použít Všechny Navrhované Úpravy",
 	"ghost.commands.promptCodeSuggestion": "Rychlý Úkol",
 	"ghost.commands.goToNextSuggestion": "Přejít na Další Návrh",
-	"ghost.commands.goToPreviousSuggestion": "Přejít na Předchozí Návrh"
+	"ghost.commands.goToPreviousSuggestion": "Přejít na Předchozí Návrh",
+	"command.copyFileName.title": "Kopírovat název souboru",
+	"command.copyName.title": "Kopírovat název"
 }

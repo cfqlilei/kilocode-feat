@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Alle Vorgeschlagenen Bearbeitungen Anwenden",
 	"ghost.commands.promptCodeSuggestion": "Schnelle Aufgabe",
 	"ghost.commands.goToNextSuggestion": "Zur Nächsten Vorgeschlagenen Bearbeitung",
-	"ghost.commands.goToPreviousSuggestion": "Zur Vorherigen Vorgeschlagenen Bearbeitung"
+	"ghost.commands.goToPreviousSuggestion": "Zur Vorherigen Vorgeschlagenen Bearbeitung",
+	"command.copyFileName.title": "Dateiname kopieren",
+	"command.copyName.title": "Name kopieren"
 }

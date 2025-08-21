@@ -49,5 +49,7 @@
 	"ghost.commands.applyAllSuggestions": "Применить Все Предлагаемые Правки",
 	"ghost.commands.promptCodeSuggestion": "Быстрая Задача",
 	"ghost.commands.goToNextSuggestion": "Перейти к Следующему Предложению",
-	"ghost.commands.goToPreviousSuggestion": "Перейти к Предыдущему Предложению"
+	"ghost.commands.goToPreviousSuggestion": "Перейти к Предыдущему Предложению",
+	"command.copyFileName.title": "Копировать имя файла",
+	"command.copyName.title": "Копировать имя"
 }
