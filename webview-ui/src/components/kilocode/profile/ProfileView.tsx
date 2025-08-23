@@ -15,6 +15,7 @@ import { useAppTranslation } from "@/i18n/TranslationContext"
 import { Tab, TabContent, TabHeader } from "@src/components/common/Tab"
 import { Button } from "@src/components/ui"
 import KiloCodeAuth from "../common/KiloCodeAuth"
+import { OrganizationSelector } from "../common/OrganizationSelector"
 
 interface ProfileViewProps {
 	onDone: () => void

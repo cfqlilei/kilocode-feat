@@ -122,7 +122,8 @@ export interface SearchFilesToolUse extends ToolUse {
 
 export interface ListFilesToolUse extends ToolUse {
 	name: "list_files"
-	params: Partial<Pick<Record<ToolParamName, string>, "path" | "recursive">>
+	params: Required<Pick<Record<ToolParamName, string>, "path">> &
+		Partial<Pick<Record<ToolParamName, string>, "recursive">>
 }
 
 export interface ListCodeDefinitionNamesToolUse extends ToolUse {

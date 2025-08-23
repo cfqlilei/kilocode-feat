@@ -15701,7 +15701,7 @@ snapshots:
 
   '@types/ws@8.18.1':
     dependencies:
-      '@types/node': 22.15.29
+      '@types/node': 24.3.0
     optional: true
 
   '@types/yargs-parser@21.0.3': {}
@@ -20788,7 +20788,7 @@ snapshots:
 
   minimatch@10.0.1:
     dependencies:
-      brace-expansion: 4.0.1
+      brace-expansion: 2.0.2
 
   minimatch@10.0.3:
     dependencies:

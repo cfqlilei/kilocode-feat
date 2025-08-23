@@ -2,7 +2,7 @@
 // It is not intended to be read from package.json to allow for real-time updates.
 
 // 20250815 修改[buildNumber自动递增]
-export const buildNumber = "096"
+export const buildNumber = "097"
 
 // 编译功能说明
-export const featureDescription = "修复TypeScript编译错误：添加缺失的类型定义和修正导入路径"
+export const featureDescription = "修复list_files工具path参数缺失问题：添加默认值处理和改进错误提示"

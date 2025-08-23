@@ -35,13 +35,16 @@ export async function listFilesTool(
 	const recursiveRaw: string | undefined = block.params.recursive
 	const recursive = recursiveRaw?.toLowerCase() === "true"
 
+	// Use current working directory as default if no path provided
+	const effectivePath = relDirPath || "."
+
 	// Calculate if the path is outside workspace
-	const absolutePath = relDirPath ? path.resolve(cline.cwd, relDirPath) : cline.cwd
+	const absolutePath = path.resolve(cline.cwd, effectivePath)
 	const isOutsideWorkspace = isPathOutsideWorkspace(absolutePath)
 
 	const sharedMessageProps: ClineSayTool = {
 		tool: !recursive ? "listFilesTopLevel" : "listFilesRecursive",
-		path: getReadablePath(cline.cwd, removeClosingTag("path", relDirPath)),
+		path: getReadablePath(cline.cwd, removeClosingTag("path", effectivePath)),
 		isOutsideWorkspace,
 	}
 
@@ -52,10 +55,7 @@ export async function listFilesTool(
 			return
 		} else {
 			if (!relDirPath) {
-				cline.consecutiveMistakeCount++
-				cline.recordToolError("list_files")
-				pushToolResult(await cline.sayAndCreateMissingParamError("list_files", "path"))
-				return
+				await cline.say("text", "No path specified, using current working directory")
 			}
 
 			cline.consecutiveMistakeCount = 0
@@ -82,6 +82,15 @@ export async function listFilesTool(
 			pushToolResult(result)
 		}
 	} catch (error) {
-		await handleError("listing files", error)
+		const errorMessage = error instanceof Error ? error.message : String(error)
+		const enhancedError = new Error(
+			`Failed to list files in directory "${effectivePath}": ${errorMessage}\n\n` +
+				`Suggestions:\n` +
+				`- Ensure the directory exists and is accessible\n` +
+				`- Check file permissions for the directory\n` +
+				`- Try using a relative path from the current working directory: ${cline.cwd}\n` +
+				`- Use "." to list files in the current directory`,
+		)
+		await handleError("listing files", enhancedError)
 	}
 }
