@@ -70,6 +70,7 @@ async function generatePrompt(
 	partialReadsEnabled?: boolean,
 	settings?: SystemPromptSettings,
 	todoList?: TodoItem[],
+	modelId?: string,
 	compactMode?: boolean, // Add compact mode option
 	componentsConfig?: SystemPromptComponentsConfig, // Add components config
 ): Promise<string> {
@@ -149,6 +150,7 @@ async function generatePrompt(
 				settings,
 				true, // Enable compact mode for tools
 				enableMcpServerCreation,
+				modelId,
 			)
 
 		const rulesSection =
@@ -226,6 +228,7 @@ ${customInstructionsSection}`
 
 	const basePrompt = `${finalRoleDefinition}
 
+	
 ${finalMarkdownFormatting}
 
 ${finalSharedToolUse}
@@ -270,6 +273,7 @@ export const SYSTEM_PROMPT = async (
 	partialReadsEnabled?: boolean,
 	settings?: SystemPromptSettings,
 	todoList?: TodoItem[],
+	modelId?: string,
 	compactMode?: boolean, // Add compact mode option
 	componentsConfig?: SystemPromptComponentsConfig, // Add components config
 ): Promise<string> => {
@@ -349,6 +353,7 @@ ${getMorphInstructions(experiments) /* kilocode_change: Morph fast apply */}${cu
 		partialReadsEnabled,
 		settings,
 		todoList,
+		modelId,
 		compactMode,
 		componentsConfig,
 	)

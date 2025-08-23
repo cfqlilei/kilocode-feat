@@ -1,14 +1,14 @@
 import { z } from "zod"
 
-import type {
-	ProviderSettings,
-	PromptComponent,
-	ModeConfig,
-	InstallMarketplaceItemOptions,
-	MarketplaceItem,
-	ShareVisibility,
+import {
+	type ProviderSettings,
+	type PromptComponent,
+	type ModeConfig,
+	type InstallMarketplaceItemOptions,
+	type MarketplaceItem,
+	marketplaceItemSchema,
 } from "@roo-code/types"
-import { marketplaceItemSchema } from "@roo-code/types"
+import type { ShareVisibility } from "@roo-code/cloud"
 
 import { Mode } from "./modes"
 
@@ -142,6 +142,7 @@ export interface WebviewMessage {
 		| "terminalCompressProgressBar"
 		| "mcpEnabled"
 		| "enableMcpServerCreation"
+		| "remoteControlEnabled"
 		| "searchCommits"
 		| "alwaysApproveResubmit"
 		| "requestDelaySeconds"
@@ -355,6 +356,13 @@ export interface WebviewMessage {
 }
 
 // kilocode_change begin
+export type UserOrganizationWithApiKey = {
+	id: string
+	name: string
+	role: string
+	slug?: string
+}
+
 export type ProfileData = {
 	kilocodeToken: string
 	user: {
@@ -363,6 +371,7 @@ export type ProfileData = {
 		email: string
 		image: string
 	}
+	organizations?: UserOrganizationWithApiKey[]
 }
 
 export interface ProfileDataResponsePayload {
