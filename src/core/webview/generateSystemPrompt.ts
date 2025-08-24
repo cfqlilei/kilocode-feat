@@ -91,6 +91,7 @@ export const generateSystemPrompt = async (provider: ClineProvider, message: Web
 			useAgentRules: vscode.workspace.getConfiguration("kilo-code").get<boolean>("useAgentRules") ?? true,
 		},
 		undefined, // todoList
+		undefined, // modelId
 		compactMode, // Add compact mode support
 		undefined, // componentsConfig
 	)
