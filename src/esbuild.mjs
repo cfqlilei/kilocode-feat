@@ -43,27 +43,22 @@ async function main() {
 	 * @type {import('esbuild').Plugin[]}
 	 */
 	const plugins = [
-
 		{
 			name: "copyFiles",
 			setup(build) {
 				build.onEnd(() => {
 					copyPaths(
-					[
-						//.. 从上级目录，即根目录复制到src目录，dist是src目录
-						["../README.md", "README.md"],
-						["../CHANGELOG.md", "CHANGELOG.md"],
-						["../LICENSE", "LICENSE"],
-						["../.env", ".env", { optional: true }],
-						["node_modules/vscode-material-icons/generated", "assets/vscode-material-icons"],
-						["../webview-ui/audio", "webview-ui/audio"],
-					],
-					srcDir,
-					buildDir,
-				)
-
-					// Copy walkthrough files to dist directory
-					copyPaths([["walkthrough", "walkthrough"]], srcDir, distDir)
+						[
+							["../README.md", "README.md"],
+							["../CHANGELOG.md", "CHANGELOG.md"],
+							["../LICENSE", "LICENSE"],
+							["../.env", ".env", { optional: true }],
+							["node_modules/vscode-material-icons/generated", "assets/vscode-material-icons"],
+							["../webview-ui/audio", "webview-ui/audio"],
+						],
+						srcDir,
+						buildDir,
+					)
 				})
 			},
 		},

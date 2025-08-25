@@ -41,10 +41,12 @@ const persistPortPlugin = (): Plugin => ({
 			const port = address && typeof address === "object" ? address.port : null
 
 			if (port) {
-				fs.writeFileSync(resolve(__dirname, "..", ".vite-port"), port.toString())
-				console.log(`[Vite Plugin] Server started on port ${port}`)
+				const filePath = resolve(__dirname, "..", ".vite-port")
+				console.log(`The file path is: ${filePath}`)
+				fs.writeFileSync(filePath, port.toString())
+				console.log(`[Vite Plugin2] Server started on port ${port}`)
 			} else {
-				console.warn("[Vite Plugin] Could not determine server port")
+				console.warn("[Vite Plugin1] Could not determine server port")
 			}
 		})
 	},
@@ -102,6 +104,7 @@ export default defineConfig(({ mode }) => {
 				"@roo": resolve(__dirname, "../src/shared"),
 			},
 		},
+		base: mode === "development" ? "/" : "./", // 添加此行
 		build: {
 			outDir,
 			emptyOutDir: true,
@@ -110,6 +113,7 @@ export default defineConfig(({ mode }) => {
 			sourcemap: true,
 			// Ensure source maps are properly included in the build
 			minify: mode === "production" ? "esbuild" : false,
+			...(mode === "development" && { sourcemap: "inline" }), // 添加此行 20250824 陈凤庆
 			rollupOptions: {
 				external: ["vscode"], // kilocode_change: we inadvertently import vscode into the webview: @roo/modes => src/shared/modes => ../core/prompts/sections/custom-instructions
 				output: {
@@ -135,6 +139,10 @@ export default defineConfig(({ mode }) => {
 							return "assets/[name]"
 						}
 						return "assets/[name][extname]"
+					},
+					// 添加源映射路径转换 20250824 陈凤庆
+					sourcemapPathTransform: (relativePath) => {
+						return relativePath.replace(/^\.\.\//, "src/") // 修正相对路径
 					},
 					manualChunks: (id, { getModuleInfo }) => {
 						// Consolidate all mermaid code and its direct large dependencies (like dagre)
@@ -165,7 +173,7 @@ export default defineConfig(({ mode }) => {
 		},
 		server: {
 			hmr: {
-				host: "localhost",
+				host: "127.0.0.1", //20250825 陈凤庆
 				protocol: "ws",
 			},
 			cors: {

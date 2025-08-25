@@ -650,7 +650,7 @@ export class ClineProvider
 		this.getState().then(
 			({
 				terminalShellIntegrationTimeout = Terminal.defaultShellIntegrationTimeout,
-				terminalShellIntegrationDisabled = true, // kilocode_change: default
+				terminalShellIntegrationDisabled = false,
 				terminalCommandDelay = 0,
 				terminalZshClearEolMark = true,
 				terminalZshOhMy = false,
@@ -913,8 +913,8 @@ export class ClineProvider
 		try {
 			const fs = require("fs")
 			const path = require("path")
-			const portFilePath = path.resolve(__dirname, "../../.vite-port")
-
+			const portFilePath = path.resolve(__dirname, "../../.vite-port") //陈凤庆修改
+			console.log(`[ClineProvider:Vite] Reading Vite server port from ${portFilePath}`)
 			if (fs.existsSync(portFilePath)) {
 				localPort = fs.readFileSync(portFilePath, "utf8").trim()
 				console.log(`[ClineProvider:Vite] Using Vite server port from ${portFilePath}: ${localPort}`)
@@ -927,15 +927,41 @@ export class ClineProvider
 			console.error("[ClineProvider:Vite] Failed to read Vite port file:", err)
 		}
 
-		const localServerUrl = `localhost:${localPort}`
+		const localServerUrl = `127.0.0.1:${localPort}`
 
-		// Check if local dev server is running.
-		try {
-			await axios.get(`http://${localServerUrl}`)
-		} catch (error) {
+		// --- 使用新的重试逻辑替换旧的 try...catch ---
+		let serverReady = false
+		for (let i = 0; i < 10; i++) {
+			// 最多尝试10次 (总共2秒)
+			try {
+				const url = `http://${localServerUrl}`
+				console.log("[ClineProvider:Vite]请求的URL:", url) // 打印 URL
+				await axios.get(url)
+				serverReady = true
+				console.log(`[ClineProvider:Vite] Successfully connected to Vite server on attempt ${i + 1}.`)
+				break // 连接成功，跳出循环
+			} catch (error) {
+				// 连接失败，等待200毫秒后重试
+				await new Promise((resolve) => setTimeout(resolve, 200))
+			}
+		}
+
+		if (!serverReady) {
+			console.error(
+				`[ClineProvider:Vite] Could not connect to Vite server at ${localServerUrl} after multiple attempts.`,
+			)
 			vscode.window.showErrorMessage(t("common:errors.hmr_not_running"))
 			return this.getHtmlContent(webview)
 		}
+		// --- 结束替换 ---
+
+		// Check if local dev server is running.
+		// try {
+		// 	await axios.get(`http://${localServerUrl}`)
+		// } catch (error) {
+		// 	vscode.window.showErrorMessage(t("common:errors.hmr_not_running"))
+		// 	return this.getHtmlContent(webview)
+		// }
 
 		const nonce = getNonce()
 

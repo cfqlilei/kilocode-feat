@@ -33,38 +33,25 @@
 			"args": [
 				"--extensionDevelopmentPath=${workspaceFolder}/src",
 				"--disable-extensions",
-				"${workspaceFolder}/launch"
+				"${workspaceFolder}/launch",
+				"--disable-extension-host-watchdog" //20250825 陈凤庆，关闭看门狗
 			],
 			"sourceMaps": true,
-			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
+			"outFiles": [
+				"${workspaceFolder}/dist/**/*.js",
+				"${workspaceFolder}/src/webview-ui/build/**/*.js" // 扩展 webview 输出
+			],
 			"preLaunchTask": "${defaultBuildTask}",
 			"env": {
 				"NODE_ENV": "development",
 				"VSCODE_DEBUG_MODE": "true"
 			},
 			"resolveSourceMapLocations": ["${workspaceFolder}/**", "!**/node_modules/**"],
-			"presentation": { "hidden": false, "group": "tasks", "order": 1 }
-		},
-		{
-			"name": "Run Extension (Full Build)",
-			"type": "extensionHost",
-			"request": "launch",
-			"runtimeExecutable": "${execPath}",
-			"args": [
-				"--extensionDevelopmentPath=${workspaceFolder}/src",
-				"--disable-extensions",
-				//"${workspaceFolder}/launch"
-				"/Users/chenfengqing/1-share-disk/disk/e/WEDev/WeDev/demo/cfqlilei-git/cline"
-			],
-			"sourceMaps": true,
-			"outFiles": ["${workspaceFolder}/dist/**/*.js"],
-			"preLaunchTask": "full-build-and-debug",
-			"env": {
-				"NODE_ENV": "development",
-				"VSCODE_DEBUG_MODE": "true"
-			},
-			"resolveSourceMapLocations": ["${workspaceFolder}/**", "!**/node_modules/**"],
-			"presentation": { "hidden": false, "group": "tasks", "order": 1 }
+			"presentation": {
+				"hidden": false,
+				"group": "tasks",
+				"order": 1
+			}
 		}
 	]
 }
